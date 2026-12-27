@@ -21,4 +21,4 @@ execute at @e[tag=math_marker,limit=1] positioned ~-3.5 ~3.0 ~-1.5 rotated 0.0 0
 tp @e[tag=math_marker,limit=1] 0 0 0
 
 # 加载完成，调用主程序
-data modify entity @s data.area_info.load_func set value "vp_core:hall_example/main"
+data modify entity @s data.area_info.load_func set value "ckr_hall:main"

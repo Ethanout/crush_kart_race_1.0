@@ -5,7 +5,7 @@ data modify storage ckr_hall:io input set value {}
 data modify storage ckr_hall:io input.hall_center set value [200.0d,-60.0d,50.0d]
 data modify storage ckr_hall:io input.hall_size set value 3
 data modify storage ckr_hall:io input.hall_height set value 1
-data modify storage ckr_hall:io input.hall_prefix set value "vp_core:hall_example/"
+data modify storage ckr_hall:io input.hall_prefix set value "ckr_hall:"
 data modify storage ckr_hall:io input.hall_spawn set value [0.0d,3.0d,0.0d]
 data modify storage ckr_hall:io input.hall_area_uuid set value ""
 

@@ -15,7 +15,7 @@ execute as @e[tag=result,limit=1] run function marker_control:data/_store
 tag @e[tag=result,limit=1] add entity_ticked
 
 # 销毁实体对象
-execute as @e[tag=vp_hall_instance] run function vp_core:hall_example/kill_instance
+execute as @e[tag=vp_hall_instance] run function ckr_hall:kill_instance
 
 # 销毁前端页面
 function vp_core:utils/game_select_ui/_del

@@ -17,10 +17,10 @@ execute at @e[tag=math_marker,limit=1] run tp @s ~ ~ ~
 execute at @s run spawnpoint @s ~ ~ ~
 # 标签设置
 execute unless data storage vp_core:io {game_state:"running"} run function vp_core:player_types/joiner/_be
-execute if data storage vp_core:io {game_state:"running"} run function vp_core:hall_example/watch_game
+execute if data storage vp_core:io {game_state:"running"} run function ckr_hall:watch_game
 
 # 死亡/复活设置
 function vp_core:player_space/_get
-data modify storage vp_core:io result.death_func set value "vp_core:hall_example/death_func"
-data modify storage vp_core:io result.respawn_func set value "vp_core:hall_example/respawn_func"
+data modify storage vp_core:io result.death_func set value "ckr_hall:death_func"
+data modify storage vp_core:io result.respawn_func set value "ckr_hall:respawn_func"
 function vp_core:player_space/_store

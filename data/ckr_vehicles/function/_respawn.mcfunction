@@ -25,7 +25,16 @@ function vve:vehicle/engine/_clear
 function vve:vehicle/_store
 function ckr_vehicles:_sync_motion
 
+# 强制同步骑乘实体位置
+execute on passengers run \
+    data modify entity @s Pos set from storage math:io xyz
+
 # 玩家朝向
 scoreboard players set phi int 300000
 execute as 0-0-0-0-0 run function math:rot/_to_rotation
 execute on passengers on passengers rotated as 0-0-0-0-0 run rotate @s ~ ~
+
+# 玩家下车
+execute on passengers on passengers run function ckr_vehicles:_seat_off
+scoreboard players operation tempid int = @s vve_id
+execute as 0-0-0-0-0 run function ckr_vehicles:respawn_player_pos
