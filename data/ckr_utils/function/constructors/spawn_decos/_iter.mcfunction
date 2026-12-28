@@ -15,9 +15,8 @@ execute store result score vec_y int run data get storage vp_core:io field_cente
 execute store result score vec_z int run data get storage vp_core:io field_center[2] 10000
 execute as @e[tag=result,limit=1] run function module_control:_next_method {path:"_shift_vec"}
 execute as @e[tag=result,limit=1] run function module_control:_next_method {path:"_store"}
-execute as @e[tag=result,limit=1] run function module_control:_next_method {path:"_update_display_as"}
 
-# 计算构造进度
+# 在显示函数复用 result 前给装饰实例编号
 execute store result score vp_progress int run data get storage ckr_utils:io list_decos
 scoreboard players operation vp_progress int -= decos_cnt int
 scoreboard players operation vp_progress int *= -1 int
@@ -25,3 +24,5 @@ scoreboard players operation @e[tag=result,limit=1] int = vp_progress int
 scoreboard players operation vp_progress int *= 100 int
 scoreboard players operation vp_progress int /= decos_cnt int
 scoreboard players operation vp_progress int > 1 int
+
+execute as @e[tag=result,limit=1] run function module_control:_next_method {path:"_update_display_as"}
