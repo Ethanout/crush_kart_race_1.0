@@ -1,0 +1,18 @@
+#ckr_utils:track_marker/doc.mcfo
+
+# 有向线段 A -> B。建图时按行驶方向预计算起点到 A、B 到终点的最短里程。
+_this:{
+	start:{
+		<start_x,int,1w>,
+		<start_y,int,1w>,
+		<start_z,int,1w>
+	},
+	end:{
+		<end_x,int,1w>,
+		<end_y,int,1w>,
+		<end_z,int,1w>
+	},
+	radius:<radius,int,1w>,
+	prefix_dist:<prefix_dist,int,1w>,
+	suffix_dist:<suffix_dist,int,1w>
+}
