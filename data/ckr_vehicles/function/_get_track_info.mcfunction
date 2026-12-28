@@ -15,6 +15,7 @@ scoreboard players set stemp_fx int 0
 scoreboard players set stemp_fy int 0
 scoreboard players set stemp_fz int 0
 scoreboard players set stemp_dist int 0
+scoreboard players set stemp_total int 0
 execute as @e[tag=ckr_utils_track_marker,distance=..32] run function ckr_vehicles:get_track_info
 
 scoreboard players operation vec_x int = stemp_vx int
@@ -23,3 +24,7 @@ scoreboard players operation vec_z int = stemp_vz int
 scoreboard players operation fvec_x int = stemp_fx int
 scoreboard players operation fvec_y int = stemp_fy int
 scoreboard players operation fvec_z int = stemp_fz int
+
+execute store result score res int run compute default float {"type":"mul","inputs":[100000000.0,{"type":"div","left":{"type":"from_int","input":{"type":"score","target":{"type":"fixed","name":"stemp_dist"},"score":"int"}},"right":{"type":"from_int","input":{"type":"score","target":{"type":"fixed","name":"stemp_total"},"score":"int"}}}]}
+scoreboard players operation res int > 0 int
+scoreboard players operation res int < 100000000 int
