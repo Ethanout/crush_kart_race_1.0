@@ -16,8 +16,6 @@ scoreboard objectives add respawn_y dummy
 scoreboard objectives add respawn_z dummy
 scoreboard objectives add respawn_theta dummy
 
-function ckr_utils:strip_area/_consts
-
 function ckr_utils:strip_area/_class
 
 function ckr_utils:strip_area/init_operation

@@ -9,8 +9,6 @@ scoreboard objectives add nvec_x dummy
 scoreboard objectives add nvec_y dummy
 scoreboard objectives add nvec_z dummy
 
-function ckr_utils:wall_area/_consts
-
 function ckr_utils:wall_area/_class
 
 function ckr_utils:wall_area/init_operation

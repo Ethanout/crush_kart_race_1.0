@@ -11,8 +11,6 @@ scoreboard objectives add d dummy
 scoreboard objectives add h dummy
 scoreboard objectives add l dummy
 
-function ckr_utils:custom_area/_consts
-
 function ckr_utils:custom_area/_class
 
 function ckr_utils:custom_area/init_operation

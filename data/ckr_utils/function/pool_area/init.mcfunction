@@ -9,8 +9,6 @@ scoreboard objectives add spawn_interval dummy
 scoreboard objectives add spawn_timer dummy
 scoreboard objectives add spawn_max dummy
 
-function ckr_utils:pool_area/_consts
-
 function ckr_utils:pool_area/_class
 
 function ckr_utils:pool_area/init_operation
