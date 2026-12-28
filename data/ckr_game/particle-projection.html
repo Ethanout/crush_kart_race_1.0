@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>粒子归属 · 空间投影实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090e18;color:#edf4ff;font:14px/1.6 system-ui,'Microsoft YaHei',sans-serif;--mint:#63e6ce;--line:#273142}header,.row,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:68px;padding:0 26px;border-bottom:1px solid var(--line);background:#0e1521}strong{font-size:17px;letter-spacing:1px}svg{vertical-align:middle;margin-right:12px}small,.muted,summary{color:#94a5bc;font-size:12px}header small{margin-left:18px;letter-spacing:2px}button,select{font:inherit;color:inherit;border:1px solid #344155;background:#172131;border-radius:8px;padding:7px 13px;cursor:pointer}button:hover,select:hover{border-color:var(--mint)}button.active{color:var(--mint);background:#133134;border-color:#28605b}main{display:grid;grid-template-columns:1fr 322px;height:calc(100dvh - 68px)}section{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 47%,#172539,#080e18 77%)}canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}aside{border-left:1px solid var(--line);background:#0f1724;overflow:auto;padding:22px 23px}h2{font-size:14px;margin:0 0 16px;letter-spacing:1px}hr{border:0;border-top:1px solid var(--line);margin:21px 0}select{width:100%;margin-bottom:17px}output,b,.mono{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}output{color:var(--mint)}input{accent-color:var(--mint);cursor:pointer}input[type=range]{display:block;width:100%;margin:10px 0 18px;height:5px}input[type=checkbox]{width:16px;height:16px}label.row{margin:9px 0}summary{cursor:pointer}details p{font-size:13px;color:#b9c7da}.stats{position:absolute;top:24px;left:26px;display:flex;gap:26px;pointer-events:none}.stats b{display:block;font-size:23px;font-weight:500}.stats div:first-child b{color:var(--mint)}.bar{position:absolute;bottom:20px;left:24px;right:24px;flex-wrap:wrap}.bar button{font-size:13px;background-color:#111d2cee}.bar div{display:flex;gap:7px}.chip{font-size:12px;color:var(--mint);letter-spacing:1px}.chip:before{content:'●';margin-right:7px}#colors{display:flex;gap:2px;margin:12px 0 5px}#colors button{height:15px;flex:1;border:none;border-radius:2px;padding:0;min-width:0}#colors button:hover,#colors .chosen{outline:2px solid white;z-index:1}#trace{position:absolute;bottom:78px;left:24px;width:min(370px,90%);background:#101b2bf5;border:1px solid #37485d;border-radius:12px;padding:14px 17px;max-height:45%;overflow:auto;font-size:13px}#trace button{padding:0 7px}table{width:100%;text-align:right;font:12px/1.9 Consolas,monospace}td:first-child{text-align:left}.ok{color:var(--mint)}.fail{color:#ff9988}#note{background:#151f30;padding:10px 12px;border-radius:8px;margin-top:6px} @media(max-width:800px){main{display:block;height:auto}section{height:65dvh;min-height:420px}aside{border:0;border-top:1px solid var(--line)}header{height:56px;padding:0 15px}header small,.bar .muted{display:none}.stats{left:16px;top:14px;gap:16px}.stats b{font-size:18px}.bar{left:15px;bottom:13px}#trace{left:15px;bottom:60px}}
+</style>
+<header><strong><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#63e6ce" stroke-width="1.6"><path d="M4 19L12 5L28 12L21 27Z M4 19L28 12"/><g fill="#0e1521"><circle cx="4" cy="19" r="3"/><circle cx="12" cy="5" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="21" cy="27" r="3"/></g></svg>粒子归属实验室<small>3D / 正交投影</small></strong><button id="reset">重置参数</button></header>
+<main><section><canvas id="view" aria-label="可拖动旋转的三维粒子点云"></canvas><div class="stats"><div><small>保留粒子</small><b id="kept"></b></div><div><small>归属率</small><b id="rate"></b></div><div><small>线段数</small><b id="count"></b></div></div>
+<div id="trace" hidden></div><div class="bar"><div><button id="spin">▷ 自动旋转</button><button id="topview">俯视</button><button id="homeview">复位视角</button></div><span class="muted">拖动旋转 · 滚轮缩放 · 点选粒子</span></div></section>
+<aside><div class="row"><h2>空间参数</h2><span class="chip" style="margin-bottom:16px">实时计算</span></div>
+<select id="shape" aria-label="闭合曲线"><option>波浪环</option><option>三叶结</option><option>平面正八边形</option></select>
+<div class="row">搜索半径 r <output id="rv"></output></div><input id="radius" aria-label="搜索半径" type="range" min="0.6" max="2" step="0.05" value="1.45">
+<div class="row">半长度上限 l / r <output id="pv"></output></div><input id="percent" aria-label="半长度比例上限" type="range" min="20" max="100" step="5" value="65">
+<div class="row">线段距离阈值 R <output id="Rv"></output></div><input id="threshold" aria-label="线段距离阈值" type="range" min="0.1" max="2" step="0.05" value="0.80">
+<div class="row">均匀随机粒子数 <output id="nv"></output></div><input id="number" aria-label="均匀随机粒子数" type="range" min="50000" max="500000" step="25000" value="250000">
+<div class="muted" id="note"></div><hr><h2>显示选项</h2>
+<label class="row">闭合折线与中点<input type="checkbox" id="line" checked></label><label class="row">空间网格<input type="checkbox" id="grid" checked></label>
+<div class="row">粒子不透明度 <output id="av"></output></div><input id="alpha" aria-label="粒子不透明度" type="range" min="10" max="100" value="68">
+<hr><div class="row">线段颜色 <button id="all" style="font-size:12px;padding:3px 9px">显示全部</button></div><div id="colors"></div><div id="legend" class="muted"></div><hr>
+<details><summary>如何判定归属？</summary><p>在 x、y ∈ [−5.5, 5.5]，z ∈ [−3.5, 3.5] 的长方体内均匀随机采样。使用固定随机种子，调整曲线和阈值时粒子位置不变。</p><p>只检查中点距离 ≤ r 的线段，按中点距离从近到远排列，等距时编号小的优先。将 (x − p) · n 截断到 [−l, l] 得到 t，最近点为 p + tn，可能是端点。粒子归属于第一条最近点距离 d &lt; R 的线段，否则删除。</p><p>点选粒子可查看判定过程。点击色条单独查看一段，虚线圆表示其中点搜索球的轮廓。</p></details></aside></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('view'),ctx=canvas.getContext('2d'),TAU=Math.PI*2;
+const points=new Float32Array(500000*3);let seed=71239;
+function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+for(let i=0;i<points.length;i++)points[i]=(rand()-.5)*(i%3===2?7:11);
+function segments(shape,limit){
+ const m=[16,30,8][shape],vertices=[],out=[];
+ for(let i=0;i<m;i++){
+ const t=TAU*i/m,c=Math.cos(t),s=Math.sin(t);
+ vertices.push(shape===1?[1.05*(s+2*Math.sin(2*t)),1.05*(c-2*Math.cos(2*t)),-1.24*Math.sin(3*t)]:[3.15*c,3.15*s,shape===0?1.04*Math.sin(3*t):0]);}
+ vertices.forEach((a,i)=>{const b=vertices[(i+1)%m],d=b.map((v,k)=>v-a[k]),len=Math.hypot(...d),parts=Math.ceil(len/(2*limit)),n=d.map(v=>v/len);
+ for(let j=0;j<parts;j++){
+ const at=u=>a.map((v,k)=>v+d[k]*u/parts);
+ out.push({a:at(j),b:at(j+1),p:at(j+.5),n,l:len/(2*parts),hits:0});}});
+ out.forEach((s,i)=>s.color=`hsl(${(172+i*360/Math.min(out.length,23)+i*0.31)%360} 91% 65%)`);return out;
+}
+function assign(x,y,z,segs,r,R,log){
+ let best=r*r,owner=-1;
+ // The nearest valid midpoint is the first success in sorted order.
+ for(let i=0;i<segs.length;i++){
+ const {p,n,l}=segs[i],a=x-p[0],b=y-p[1],c=z-p[2],d=a*a+b*b+c*c;
+ if(d>r*r||(!log&&owner!==-1&&d>=best))continue;
+ const t=Math.max(-l,Math.min(l,a*n[0]+b*n[1]+c*n[2]));
+ const dist2=(a-t*n[0])**2+(b-t*n[1])**2+(c-t*n[2])**2,ok=dist2<R*R;
+ if(log)log.push({i,d,t,dist:Math.sqrt(dist2),ok});
+ if(ok&&(owner===-1||d<best)){owner=i;best=d;}
+ }
+ if(log)log.sort((a,b)=>a.d-b.d||a.i-b.i);return owner;
+}
+let segs,r,R,cloud=[],selected=-1,pick=null,yaw=-.38,pitch=.82,zoom=1,auto=false,dirty=true,W,H,scale;
+function compute(){
+ R=+$('threshold').value;
+ r=+$('radius').value;const pct=+$('percent').value,N=+$('number').value;
+ $('rv').value=r.toFixed(2);$('pv').value=pct+'%';$('nv').value=N.toLocaleString();$('Rv').value=R.toFixed(2);
+ segs=segments($('shape').selectedIndex,r*pct/100);cloud=[];
+ for(let k=0;k<N*3;k+=3){const x=points[k],y=points[k+1],z=points[k+2],i=assign(x,y,z,segs,r,R);if(i>=0){cloud.push({x,y,z,i,u:0,v:0,h:0});segs[i].hits++}}
+ $('kept').textContent=cloud.length.toLocaleString();$('rate').textContent=(100*cloud.length/N).toFixed(2)+'%';$('count').textContent=segs.length;
+ $('note').textContent=`自动细分后，最大半长 ${Math.max(...segs.map(s=>s.l)).toFixed(3)} ≤ ${(r*pct/100).toFixed(3)}。删除 ${(N-cloud.length).toLocaleString()} 个未归属粒子。`;
+ $('colors').replaceChildren(...segs.map((s,i)=>{const b=document.createElement('button');b.style.background=s.color;b.title=`#${i+1} · ${s.hits} 个粒子`;b.onclick=()=>choose(i===selected?-1:i);return b}));choose(-1);
+}
+function closeTrace(){pick=null;$('trace').hidden=true;dirty=true}
+function choose(i){selected=i;closeTrace();[...$('colors').children].forEach((b,j)=>b.classList.toggle('chosen',i===j));$('legend').textContent=i<0?'点击色条，单独查看对应线段':`#${i+1} · 半长 ${segs[i].l.toFixed(3)} · ${segs[i].hits.toLocaleString()} 个粒子`}
+function draw(){
+ const ratio=Math.min(devicePixelRatio,2);W=canvas.clientWidth;H=canvas.clientHeight;
+ if(canvas.width!==Math.round(W*ratio)||canvas.height!==Math.round(H*ratio)){canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio)}
+ ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H);
+ const c=Math.cos(yaw),s=Math.sin(yaw),a=Math.cos(pitch),b=Math.sin(pitch);
+ scale=zoom*Math.min(W*.92,(H-106)*1.04)/(6.8+2*r);
+ function project([x,y,z]){return [W/2+scale*(c*x-s*y),H/2+6-scale*(a*(s*x+c*y)+b*z)]}
+ function stroke(p,q,color,width=1){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(...p);ctx.lineTo(...q);ctx.stroke()}
+ function circle(p,size,color,fill=true){ctx.beginPath();ctx.arc(...p,size,0,TAU);if(fill){ctx.fillStyle=color;ctx.fill()}else{ctx.strokeStyle=color;ctx.lineWidth=1.3;ctx.stroke()}}
+ if($('grid').checked)for(let k=-7;k<=7;k++)for(let j=0;j<2;j++){const at=t=>project(j?[k,t,-3.35]:[t,k,-3.35]);stroke(at(-7),at(7),k?'#7799bc1c':'#7799bc40')}
+ const layers=Array.from({length:32},()=>segs.map(()=>[]));
+ for(const p of cloud){if(selected>=0&&p.i!==selected)continue;const y=s*p.x+c*p.y;p.u=W/2+scale*(c*p.x-s*p.y);p.v=H/2+6-scale*(a*y+b*p.z);p.h=a*p.z-b*y;layers[Math.min(31,Math.max(0,Math.floor(16+2.4*p.h)))][p.i].push(p)}
+ const opacity=+$('alpha').value/100;$('av').value=$('alpha').value+'%';
+ layers.forEach((layer,k)=>{const size=Math.max(1.2,Math.min(3.6,scale*.031))*(.78+k*.014);ctx.globalAlpha=opacity*(.48+k*.016);layer.forEach((group,i)=>{if(!group.length)return;ctx.fillStyle=segs[i].color;for(const p of group)ctx.fillRect(p.u-size/2,p.v-size/2,size,size)})});ctx.globalAlpha=1;
+ if(selected>=0){ctx.setLineDash([5,5]);circle(project(segs[selected].p),r*scale,'#dae9ff88',false);ctx.setLineDash([])}
+ if($('line').checked){for(const seg of segs)stroke(project(seg.a),project(seg.b),'#071020aa',4);segs.forEach((seg,i)=>{const col=selected<0||selected===i?'#ffffff':'#8693a5';stroke(project(seg.a),project(seg.b),col,i===selected?3:1.4);circle(project(seg.p),4,'#0e1724');circle(project(seg.p),2.6,col)})}
+ if(pick){const p=[pick.u,pick.v],q=project(pick.foot);stroke(p,q,'white',1.6);circle(q,3,'white');circle(p,7,'#fff',false);circle(p,4,segs[pick.i].color)}
+}
+function inspectPoint(x,y){let found=null,best=100;for(const p of cloud){if(selected>=0&&selected!==p.i)continue;const d=(p.u-x)**2+(p.v-y)**2;if(d<best){best=d;found=p}}
+ if(!found){closeTrace();return}spin(false);pick=found;const log=[];assign(pick.x,pick.y,pick.z,segs,r,R,log);const rows=log.slice(0,log.findIndex(e=>e.ok)+1),t=rows.at(-1).t,seg=segs[pick.i];pick.foot=seg.p.map((v,k)=>v+t*seg.n[k]);
+ const box=$('trace');box.hidden=false;box.innerHTML=`<div class="row"><strong style="color:${seg.color}">归属 #${pick.i+1}</strong><button id="close">×</button></div><small>球内 ${log.length} 段 · 按中点距离检查至 d &lt; ${R.toFixed(2)}</small><table><tr><td>线段</td><td>中点距离</td><td>线段距离 d</td><td>判定</td></tr>${rows.map(e=>`<tr class="${e.ok?'ok':'fail'}"><td>#${e.i+1}</td><td>${Math.sqrt(e.d).toFixed(3)}</td><td>${e.dist.toFixed(4)}</td><td>${e.ok?'成功':'超限'}</td></tr>`).join('')}</table>`;$('close').onclick=closeTrace;dirty=true;
+}
+function spin(on){auto=on;$('spin').classList.toggle('active',on);$('spin').textContent=on?'Ⅱ 暂停旋转':'▷ 自动旋转'}
+function home(){spin(false);yaw=-.38;pitch=.82;zoom=1;dirty=true}
+$('homeview').onclick=home;$('topview').onclick=()=>{home();yaw=pitch=0};$('spin').onclick=()=>spin(!auto);$('all').onclick=()=>choose(-1);
+$('reset').onclick=()=>{document.querySelectorAll('input').forEach(el=>{el.value=el.defaultValue;el.checked=el.defaultChecked});$('shape').selectedIndex=0;home();compute()};
+let timer;for(const id of ['radius','percent','threshold','number','shape'])$(id).oninput=()=>{clearTimeout(timer);timer=setTimeout(compute,65)};
+for(const id of ['grid','line','alpha'])$(id).oninput=()=>dirty=true;
+let drag=null;canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch];spin(false)};
+canvas.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.007;pitch=Math.max(0,Math.min(Math.PI,drag[3]+(e.clientY-drag[1])*.007));dirty=true};
+canvas.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<4)inspectPoint(e.offsetX,e.offsetY);drag=null};canvas.onpointercancel=()=>drag=null;
+canvas.onwheel=e=>{e.preventDefault();zoom=Math.min(5,Math.max(.4,zoom*Math.exp(-e.deltaY*.001)));dirty=true};
+window.onresize=()=>dirty=true;let last=0;function loop(now){if(auto){yaw+=Math.min(80,now-last)*.00024;dirty=true}last=now;if(dirty){draw();dirty=false}requestAnimationFrame(loop)}compute();requestAnimationFrame(loop);
+</script></html>
