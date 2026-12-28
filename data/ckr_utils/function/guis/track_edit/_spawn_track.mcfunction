@@ -4,6 +4,7 @@
 # 以iframe player为执行者
 
 kill @e[tag=ckr_plane]
+function ckr_utils:guis/marker_edit/_clear
 kill @e[tag=ckr_slope]
 kill @e[tag=ckr_plane_display]
 kill @e[tag=ckr_slope_display]
@@ -76,6 +77,8 @@ data modify storage ckr_utils:io list_decos set from storage ckr_utils:io input.
 execute store result score decos_cnt int run data get storage ckr_utils:io list_decos
 function ckr_utils:constructors/spawn_decos/_start
 function ckr_utils:constructors/spawn_decos/_iter_all
+# 旧赛道允许缺少 marker_plates
+function ckr_utils:guis/track_edit/spawn_markers
 tag @e[tag=vp_instance] remove vp_instance
 
 function iframe:player_space/_get

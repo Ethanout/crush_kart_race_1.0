@@ -15,7 +15,7 @@ execute if score vec_x int matches 0 if score vec_y int matches 0 if score vec_z
 
 function math:vec/_norm
 execute store result score stemp_seg_len int run compute default float {type:"round",input:{type:"storage",storage:"math:io",path:"sstemp_len"}}
-execute unless score stemp_seg_len int matches 1.. run return fail
+execute unless score stemp_seg_len int matches 1..480000 run return fail
 scoreboard players operation stemp_total_dist int = prefix_dist int
 scoreboard players operation stemp_total_dist int += stemp_seg_len int
 scoreboard players operation stemp_total_dist int += suffix_dist int

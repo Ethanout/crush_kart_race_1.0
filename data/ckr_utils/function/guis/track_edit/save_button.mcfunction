@@ -1,5 +1,6 @@
 #ckr_utils:guis/track_edit/save_button
 # ckr_utils:guis/track_edit/main调用
+execute unless function ckr_utils:guis/marker_edit/_can_save run return fail
 
 data modify storage ckr_utils:io temp set value {slope_plates:[],plane_plates:[],wall_plates:[],pool_plates:[],deco_plates:[]}
 execute if entity @e[tag=ckr_slope,tag=!tmp,limit=1] run function ckr_utils:guis/track_edit/append_slope
@@ -8,6 +9,8 @@ execute if entity @e[tag=ckr_utils_wall_area,tag=!tmp,limit=1] run function ckr_
 execute if entity @e[tag=ckr_utils_pool_area,tag=!tmp,limit=1] run function ckr_utils:guis/track_edit/append_pool
 execute if entity @e[tag=ckr_deco,tag=!tmp,limit=1] run function ckr_utils:guis/track_edit/append_deco
 tag @e[tag=tmp] remove tmp
+data modify storage ckr_utils:io temp.marker_plates set value []
+execute as @e[tag=ckr_utils_track_marker,tag=!vp_instance] run function ckr_utils:guis/track_edit/append_marker
 
 execute at @s run setblock ~ ~ ~ chest{Items:[{id:"minecraft:glass",count:1,slot:0,components:{"minecraft:custom_data":{track_data:{}}}}]}
 execute at @s run data modify block ~ ~ ~ Items[0].components."minecraft:custom_data".track_data set from storage ckr_utils:io temp

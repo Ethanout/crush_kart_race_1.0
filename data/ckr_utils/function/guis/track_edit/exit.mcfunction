@@ -4,6 +4,7 @@
 gamerule max_command_forks 2147483647
 
 # 清理所有地形建模实体
+function ckr_utils:guis/marker_edit/_clear
 kill @e[tag=ckr_slope]
 kill @e[tag=ckr_plane]
 kill @e[tag=ckr_slope_display]
