@@ -1,5 +1,5 @@
 #ckr_utils:custom_area/init
-# 初始化custom_area模块
+# ckr_utils:_init调用
 
 data modify storage ckr_utils:io run_func set value ""
 

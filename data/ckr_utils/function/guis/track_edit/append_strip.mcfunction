@@ -2,9 +2,9 @@
 # ckr_utils:guis/track_edit/save_button调用
 
 # 按检查点编号导出，保证位置和复活朝向对应同一个检查点
-scoreboard players set min int 2147483647
-scoreboard players operation min int < @e[tag=ckr_utils_strip_area,tag=!tmp] index
-execute as @e[tag=ckr_utils_strip_area,tag=!tmp] if score @s index = min int run tag @s add stmp
+scoreboard players set temp_min int 2147483647
+scoreboard players operation temp_min int < @e[tag=ckr_utils_strip_area,tag=!tmp] index
+execute as @e[tag=ckr_utils_strip_area,tag=!tmp] if score @s index = temp_min int run tag @s add stmp
 execute as @e[tag=stmp,limit=1] run function ckr_utils:strip_area/_get
 
 # 同时还原检查点和复活点的相对坐标，重新计算区块范围

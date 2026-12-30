@@ -1,5 +1,5 @@
 #ckr_decos:torch/init
-# 初始化torch模块
+# ckr_decos:_init调用
 
 
 scoreboard objectives add rotation dummy

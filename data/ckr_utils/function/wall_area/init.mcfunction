@@ -1,5 +1,5 @@
 #ckr_utils:wall_area/init
-# 初始化wall_area模块
+# ckr_utils:_init调用
 
 
 scoreboard objectives add d dummy

@@ -1,5 +1,5 @@
 #ckr_decos:tree_1/init
-# 初始化tree_1模块
+# ckr_decos:_init调用
 
 
 

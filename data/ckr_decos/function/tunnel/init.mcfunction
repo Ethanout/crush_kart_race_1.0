@@ -1,5 +1,5 @@
 #ckr_decos:tunnel/init
-# 初始化tunnel模块
+# ckr_decos:_init调用
 
 
 scoreboard objectives add rotation dummy
