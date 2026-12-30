@@ -17,7 +17,7 @@ execute unless score temp_valid int matches 1 run return fail
 data modify storage ckr_utils:io input set from storage ckr_utils:io incoming
 data remove storage ckr_utils:io incoming
 execute at @s run function ckr_utils:guis/track_edit/_spawn_track
-execute if data storage ckr_utils:io temp_track.marker_plates[0] if data storage ckr_utils:io list_markers[0] run return fail
+execute if score #expected ckr_route_id matches 1.. if data storage ckr_utils:io list_markers[0] run return fail
 scoreboard players set @s ckr_route_step 0
 tellraw @s "已从箱子加载赛道"
 return 1

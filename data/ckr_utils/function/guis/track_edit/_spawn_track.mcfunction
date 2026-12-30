@@ -20,9 +20,6 @@ execute as @e[tag=ckr_deco] run function module_control:_call_method {path:"_del
 # 缓存输入赛道
 data modify storage ckr_utils:io temp_track set from storage ckr_utils:io input
 
-# 加载赛道保存的路线标记
-function ckr_utils:guis/track_edit/spawn_track/spawn_markers
-
 # 调用平面构造器
 scoreboard players set vp_progress int 0
 data modify storage ckr_utils:io list_planes set from storage ckr_utils:io input.plane_plates
@@ -81,6 +78,7 @@ execute store result score decos_cnt int run data get storage ckr_utils:io list_
 function ckr_utils:constructors/spawn_decos/_start
 function ckr_utils:constructors/spawn_decos/_iter_all
 tag @e[tag=vp_instance] remove vp_instance
+function ckr_utils:guis/track_edit/spawn_track/spawn_markers
 
 function iframe:player_space/_get
 execute store result storage iframe:io player.slope_cnt int 1 if entity @e[tag=ckr_plane]
