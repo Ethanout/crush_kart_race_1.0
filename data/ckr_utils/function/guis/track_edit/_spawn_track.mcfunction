@@ -4,10 +4,10 @@
 # 以iframe player为执行者
 
 kill @e[tag=ckr_plane]
-function ckr_utils:guis/marker_edit/_clear
 kill @e[tag=ckr_slope]
 kill @e[tag=ckr_plane_display]
 kill @e[tag=ckr_slope_display]
+function ckr_utils:guis/marker_edit/_clear
 execute as @e[tag=ckr_utils_wall_area] run function ckr_utils:wall_area/_delete_display_as
 execute as @e[tag=ckr_utils_wall_area] run function ckr_utils:wall_area/_del
 execute as @e[tag=ckr_utils_pool_area] run function ckr_utils:pool_area/_delete_display_as
@@ -19,6 +19,9 @@ execute as @e[tag=ckr_deco] run function module_control:_call_method {path:"_del
 
 # 缓存输入赛道
 data modify storage ckr_utils:io temp_track set from storage ckr_utils:io input
+
+# 加载赛道保存的路线标记
+function ckr_utils:guis/track_edit/spawn_track/spawn_markers
 
 # 调用平面构造器
 scoreboard players set vp_progress int 0
@@ -77,8 +80,6 @@ data modify storage ckr_utils:io list_decos set from storage ckr_utils:io input.
 execute store result score decos_cnt int run data get storage ckr_utils:io list_decos
 function ckr_utils:constructors/spawn_decos/_start
 function ckr_utils:constructors/spawn_decos/_iter_all
-# 旧赛道允许缺少 marker_plates
-function ckr_utils:guis/track_edit/spawn_markers
 tag @e[tag=vp_instance] remove vp_instance
 
 function iframe:player_space/_get

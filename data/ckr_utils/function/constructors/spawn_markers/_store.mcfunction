@@ -1,6 +1,6 @@
 #ckr_utils:constructors/spawn_markers/_store
-# 临时对象赋值到实体对象
-# 输入执行实体
+# 把加载进度、剩余线段、总段数和场地中心存回构造器
+# 执行者为 spawn_markers 实例
 
 scoreboard players operation @s vp_progress = vp_progress int
 data modify entity @s data.list_markers set from storage ckr_utils:io list_markers

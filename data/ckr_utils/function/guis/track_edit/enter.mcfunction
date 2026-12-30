@@ -6,3 +6,4 @@ execute unless data storage iframe:io player.plane_cnt run data modify storage i
 function iframe:player_space/_store
 execute unless data storage iframe:io player.cache_inv run function iframe:_inv
 function ckr_utils:guis/track_edit/items
+scoreboard players set @s ckr_route_step 0

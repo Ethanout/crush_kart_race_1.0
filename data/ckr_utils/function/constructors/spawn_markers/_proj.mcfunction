@@ -1,6 +1,6 @@
 #ckr_utils:constructors/spawn_markers/_proj
-# 把数据模板投射到临时对象
-# 输入数据模板storage ckr_utils:io input
+# 从构造器模板读出加载进度、剩余线段、总段数和场地中心
+# 输入 storage ckr_utils:io input，场地中心写入 storage vp_core:io field_center
 
 execute store result score vp_progress int run data get storage ckr_utils:io input.vp_progress
 data modify storage ckr_utils:io list_markers set from storage ckr_utils:io input.list_markers

@@ -1,6 +1,6 @@
 #ckr_utils:track_marker/_get
-# 实体对象赋值到临时对象
-# 输入执行实体
+# 从标记读取两端坐标、有效半径和本段前后的最短路程
+# 执行者为 track_marker 实例，读出的数值存在 int 记分板上，1 格记作 10000
 
 scoreboard players operation start_x int = @s start_x
 scoreboard players operation start_y int = @s start_y

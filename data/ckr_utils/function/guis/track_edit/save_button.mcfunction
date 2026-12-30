@@ -1,16 +1,31 @@
 #ckr_utils:guis/track_edit/save_button
-# ckr_utils:guis/track_edit/main调用
+# ckr_utils:_save_track调用
+# 保存的坐标以场地中心为原点。没有路线的赛道也能保存
+
+execute unless data storage vp_core:io field_center[2] run tellraw @s "请先设置场地中心"
+execute unless data storage vp_core:io field_center[2] run return fail
 execute unless function ckr_utils:guis/marker_edit/_can_save run return fail
 
-data modify storage ckr_utils:io temp set value {slope_plates:[],plane_plates:[],wall_plates:[],pool_plates:[],deco_plates:[]}
+data modify storage ckr_utils:io temp set value {slope_plates:[],plane_plates:[],wall_plates:[],pool_plates:[],deco_plates:[],marker_plates:[]}
 execute if entity @e[tag=ckr_slope,tag=!tmp,limit=1] run function ckr_utils:guis/track_edit/append_slope
 execute if entity @e[tag=ckr_plane,tag=!tmp,limit=1] run function ckr_utils:guis/track_edit/append_plane
 execute if entity @e[tag=ckr_utils_wall_area,tag=!tmp,limit=1] run function ckr_utils:guis/track_edit/append_wall
 execute if entity @e[tag=ckr_utils_pool_area,tag=!tmp,limit=1] run function ckr_utils:guis/track_edit/append_pool
 execute if entity @e[tag=ckr_deco,tag=!tmp,limit=1] run function ckr_utils:guis/track_edit/append_deco
+execute as @e[tag=ckr_utils_track_marker,tag=!vp_instance] run function ckr_utils:guis/track_edit/save_button/append_marker
 tag @e[tag=tmp] remove tmp
-data modify storage ckr_utils:io temp.marker_plates set value []
-execute as @e[tag=ckr_utils_track_marker,tag=!vp_instance] run function ckr_utils:guis/track_edit/append_marker
 
-execute at @s run setblock ~ ~ ~ chest{Items:[{id:"minecraft:glass",count:1,slot:0,components:{"minecraft:custom_data":{track_data:{}}}}]}
-execute at @s run data modify block ~ ~ ~ Items[0].components."minecraft:custom_data".track_data set from storage ckr_utils:io temp
+execute store success score temp_saved int unless data storage ckr_utils:io temp{slope_plates:[],plane_plates:[],wall_plates:[],pool_plates:[],deco_plates:[],marker_plates:[]}
+execute unless score temp_saved int matches 1 run tellraw @s "赛道还是空的，请先添加路面、装饰或路线"
+execute unless score temp_saved int matches 1 run return fail
+
+# 只有 keep 成功放下新箱子，才往第一格玻璃里写数据
+execute at @s store success score temp_saved int run setblock ~ ~ ~ chest{Items:[{id:"minecraft:glass",count:1,Slot:0b}]} keep
+execute unless score temp_saved int matches 1 run tellraw @s "脚下放不了箱子，请换一处空地"
+execute unless score temp_saved int matches 1 run return fail
+
+execute at @s store success score temp_saved int run data modify block ~ ~ ~ Items[0].components."minecraft:custom_data".track_data set from storage ckr_utils:io temp
+execute unless score temp_saved int matches 1 run tellraw @s "赛道数据写入失败，请保留当前场地，暂时不要退出编辑器"
+execute unless score temp_saved int matches 1 run return fail
+tellraw @s "赛道已保存到脚下的箱子"
+return 1

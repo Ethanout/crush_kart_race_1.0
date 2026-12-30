@@ -1,6 +1,6 @@
 #ckr_utils:constructors/spawn_markers/_model
-# 使用临时对象构建数据模板
-# 输出数据模板storage ckr_utils:io result
+# 把当前进度、剩余线段、总段数和场地中心写成构造器模板
+# 输出 storage ckr_utils:io result
 
 data modify storage ckr_utils:io result set value {vp_progress:0, list_markers:[], markers_cnt:0, field_center:[0.0d, 0.0d, 0.0d]}
 

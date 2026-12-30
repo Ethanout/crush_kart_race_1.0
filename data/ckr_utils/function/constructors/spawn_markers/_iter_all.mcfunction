@@ -1,6 +1,6 @@
 #ckr_utils:constructors/spawn_markers/_iter_all
-# 构造迭代直到进度为100%
-# 输出entity @e[tag=vp_instance]，编辑器在 _start 后设置 stemp_editing 为 1
+# 在一次调用中加载 list_markers 里的所有剩余线段
+# 遇到错误立即停止。vp_progress 为 100 时，列表为空才表示全部成功
 
 function ckr_utils:constructors/spawn_markers/_iter
 execute unless score vp_progress int matches 100.. run function ckr_utils:constructors/spawn_markers/_iter_all

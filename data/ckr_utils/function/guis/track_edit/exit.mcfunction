@@ -1,6 +1,9 @@
 #ckr_utils:guis/track_edit/exit
 # ckr_utils:guis/track_edit/main调用
 
+# 旧版可以带着草稿回到主界面。先构建，成功后留在主界面供玩家保存
+execute if entity @e[tag=ckr_route_point,limit=1] run return run function ckr_utils:guis/track_edit/exit/build
+
 gamerule max_command_forks 2147483647
 
 # 清理所有地形建模实体

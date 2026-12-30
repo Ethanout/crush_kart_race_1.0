@@ -1,7 +1,10 @@
 #ckr_utils:guis/marker_edit/init
-# 初始化路线编辑器，节点编号和两次最短路的距离表由编辑器独占
+# ckr_utils:_init、ckr_utils:guis/marker_edit/main调用
+# ckr_route_step 在玩家身上记录白线刷新倒计时，在线段上记录箭头分组
 
 scoreboard objectives add ckr_route_id dummy
-scoreboard objectives add ckr_route_pre dummy
-scoreboard objectives add ckr_route_post dummy
-execute unless data storage ckr_utils:io route_chunks run data modify storage ckr_utils:io route_chunks set value []
+scoreboard objectives add ckr_route_a dummy
+scoreboard objectives add ckr_route_b dummy
+scoreboard objectives add ckr_route_step dummy
+scoreboard objectives add ckr_route_tool dummy
+data modify storage ckr_utils:io marker_edit_init set value 1b

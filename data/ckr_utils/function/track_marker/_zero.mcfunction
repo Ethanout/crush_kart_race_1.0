@@ -1,5 +1,5 @@
 #ckr_utils:track_marker/_zero
-# 把临时对象的全部数据置0
+# 将记分板中的端点坐标、有效半径和本段前后的里程归零
 
 scoreboard players set start_x int 0
 scoreboard players set start_y int 0

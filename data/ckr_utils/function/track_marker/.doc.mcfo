@@ -1,6 +1,7 @@
 #ckr_utils:track_marker/doc.mcfo
 
-# 有向线段 A -> B。建图时按行驶方向预计算起点到 A、B 到终点的最短里程。
+# 车辆从 A 开到 B。prefix_dist 是从赛道起点到 A 的最短路程，suffix_dist 是从 B 回到赛道起点的最短路程
+# 经过本段的最短一圈等于 prefix_dist 加本段长度再加 suffix_dist，不同支路的总里程可以不同
 _this:{
 	start:{
 		<start_x,int,1w>,

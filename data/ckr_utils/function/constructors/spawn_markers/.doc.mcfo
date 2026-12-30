@@ -1,9 +1,9 @@
-#ckr_utils:constructors/spawn_markers/doc.mcfo
+#ckr_utils:constructors/spawn_markers/.doc.mcfo
 
-# spawn_markers临时对象
+# list_markers 只留还没加载的线段，markers_cnt 始终是整条路线的段数
 _this:{
 	progress:<vp_progress,int>,
-	list_markers:[storage ckr_utils:io list_markers],
+	list_markers:[storage ckr_utils:io list_markers,ListCompound],
 	markers_cnt:<markers_cnt,int,1>,
 	field_center:[storage vp_core:io field_center,ListDouble,3]
 }

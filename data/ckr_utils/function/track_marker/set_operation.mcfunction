@@ -1,27 +1,16 @@
 #ckr_utils:track_marker/set_operation
 # ckr_utils:track_marker/_store调用
+# 按两个端点算出中点和前进方向，把 _check 算好的段长和全程存到标记上
 
-# 保存整段向量供投影使用，避免先把方向量化到 1w 再乘段长
-scoreboard players operation @s delta_x = vec_x int
-scoreboard players operation @s delta_y = vec_y int
-scoreboard players operation @s delta_z = vec_z int
-scoreboard players operation @s fvec_x = uvec_x int
-scoreboard players operation @s fvec_y = uvec_y int
-scoreboard players operation @s fvec_z = uvec_z int
+function ckr_utils:track_marker/_set_segment
+scoreboard players operation @s seg_len = ckr_utils_track_marker_seg int
+execute store result score @s fvec_x run compute default float ckr_utils:track_marker/_fvec_x 10000
+execute store result score @s fvec_y run compute default float ckr_utils:track_marker/_fvec_y 10000
+execute store result score @s fvec_z run compute default float ckr_utils:track_marker/_fvec_z 10000
 
-# pre_dist 对齐标记中点。全长使用原段长，保留奇数长度的末位
-scoreboard players operation @s seg_len = stemp_seg_len int
-scoreboard players operation @s half_len = stemp_seg_len int
+# cur_dist 从段中点算起，所以 pre_dist 也要算到中点，两者相加才是车的里程
+scoreboard players operation @s half_len = ckr_utils_track_marker_seg int
 scoreboard players operation @s half_len /= 2 int
 scoreboard players operation @s pre_dist = prefix_dist int
 scoreboard players operation @s pre_dist += @s half_len
-scoreboard players operation @s total_dist = stemp_total_dist int
-
-# 让 distance 选择器按三维中点筛选。先平分差值，避免两端大坐标相加溢出
-scoreboard players operation vec_x int /= 2 int
-scoreboard players operation vec_y int /= 2 int
-scoreboard players operation vec_z int /= 2 int
-execute store result storage math:io xyz[0] double 0.0001 run scoreboard players operation vec_x int += start_x int
-execute store result storage math:io xyz[1] double 0.0001 run scoreboard players operation vec_y int += start_y int
-execute store result storage math:io xyz[2] double 0.0001 run scoreboard players operation vec_z int += start_z int
-data modify entity @s Pos set from storage math:io xyz
+scoreboard players operation @s total_dist = ckr_utils_track_marker_total int
