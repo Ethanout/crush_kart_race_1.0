@@ -1,5 +1,5 @@
 #ckr_utils:strip_area/init
-# 初始化strip_area模块
+# ckr_utils:_init调用
 
 data modify storage ckr_utils:io run_func set value ""
 
@@ -15,8 +15,6 @@ scoreboard objectives add respawn_x dummy
 scoreboard objectives add respawn_y dummy
 scoreboard objectives add respawn_z dummy
 scoreboard objectives add respawn_theta dummy
-
-function ckr_utils:strip_area/_consts
 
 function ckr_utils:strip_area/_class
 
