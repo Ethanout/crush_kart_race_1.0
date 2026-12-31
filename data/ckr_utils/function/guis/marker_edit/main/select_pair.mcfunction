@@ -3,8 +3,8 @@
 # 执行者为玩家。temp_tool 为 1 时连线，为 3 时断线
 # 选中两个不同的点才返回 1。此时 _get 已读出第一个点 A，ckr_route_pick 标记第二个点 B
 
-execute unless entity @e[tag=ckr_route_pick] run tellraw @s "请瞄准路线点"
-execute unless entity @e[tag=ckr_route_pick] run return 0
+execute unless entity @e[tag=ckr_route_pick,limit=1] run tellraw @s "请瞄准路线点"
+execute unless entity @e[tag=ckr_route_pick,limit=1] run return 0
 scoreboard players operation temp_b int = @e[tag=ckr_route_pick,limit=1] ckr_route_id
 execute if score @s ckr_route_tool = temp_tool int if score @s ckr_route_a = @e[tag=ckr_route_pend,limit=1] ckr_route_id run return run function ckr_utils:guis/marker_edit/main/select_pair/second
 

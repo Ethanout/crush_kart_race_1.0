@@ -7,5 +7,5 @@ tag @e[tag=ckr_route_sink] remove ckr_route_sink
 tag @e[tag=ckr_route_point] add ckr_route_sink
 execute as @e[tag=ckr_route_link] run function ckr_utils:guis/marker_edit/main/recover/cut
 execute as @e[tag=ckr_route_sink,sort=nearest,limit=1] run function ckr_utils:guis/marker_edit/route_point/_set_last
-execute unless entity @e[tag=ckr_route_last] as @e[tag=ckr_route_start,limit=1] run function ckr_utils:guis/marker_edit/route_point/_set_last
+execute unless entity @e[tag=ckr_route_last,limit=1] as @e[tag=ckr_route_start,limit=1] run function ckr_utils:guis/marker_edit/route_point/_set_last
 tag @e[tag=ckr_route_sink] remove ckr_route_sink

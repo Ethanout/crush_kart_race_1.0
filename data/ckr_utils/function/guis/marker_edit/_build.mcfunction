@@ -4,10 +4,10 @@
 # 构建成功返回 1，失败时保留草稿
 
 execute as @e[type=shulker,tag=ckr_route_new] at @s run function ckr_utils:guis/marker_edit/place
-execute if entity @e[tag=ckr_utils_track_marker,tag=!vp_instance] run tellraw @s "路线已构建，请先使用“解构路线”再修改"
-execute if entity @e[tag=ckr_utils_track_marker,tag=!vp_instance] run return fail
-execute unless entity @e[tag=ckr_route_start] run tellraw @s "没有起点"
-execute unless entity @e[tag=ckr_route_start] run return fail
+execute if entity @e[tag=ckr_utils_track_marker,tag=!vp_instance,limit=1] run tellraw @s "路线已构建，请先使用“解构路线”再修改"
+execute if entity @e[tag=ckr_utils_track_marker,tag=!vp_instance,limit=1] run return fail
+execute unless entity @e[tag=ckr_route_start,limit=1] run tellraw @s "没有起点"
+execute unless entity @e[tag=ckr_route_start,limit=1] run return fail
 
 # 先删除缺少端点的连线，再检查段长
 function ckr_utils:guis/marker_edit/sync_points
@@ -15,8 +15,8 @@ scoreboard players set temp_invalid int 0
 execute as @e[tag=ckr_route_link] run function ckr_utils:guis/marker_edit/build/prepare
 execute if score temp_invalid int matches 1 run tellraw @s {text:"路线点不能重合，每段最长 48 格",color:"red"}
 execute if score temp_invalid int matches 1 run return fail
-execute unless entity @e[tag=ckr_route_link] run tellraw @s "路线点没有连成闭环"
-execute unless entity @e[tag=ckr_route_link] run return fail
+execute unless entity @e[tag=ckr_route_link,limit=1] run tellraw @s "路线点没有连成闭环"
+execute unless entity @e[tag=ckr_route_link,limit=1] run return fail
 
 # prefix_dist 记录从起点到各点的最短路程，suffix_dist 记录从各点回到起点的最短路程
 tag @e[tag=ckr_route_from] remove ckr_route_from

@@ -6,7 +6,7 @@ scoreboard players operation temp_a int = @s ckr_route_a
 scoreboard players operation temp_b int = @s ckr_route_b
 execute as @e[tag=ckr_route_point] if score @s ckr_route_id = temp_a int run tag @s add ckr_route_from
 execute as @e[tag=ckr_route_point] if score @s ckr_route_id = temp_b int run tag @s add ckr_route_to
-execute if entity @e[tag=ckr_route_from] if entity @e[tag=ckr_route_to] run function ckr_utils:guis/marker_edit/sync_points/move
+execute if entity @e[tag=ckr_route_from,limit=1] if entity @e[tag=ckr_route_to,limit=1] run function ckr_utils:guis/marker_edit/sync_points/move
 tag @e[tag=ckr_route_from] remove ckr_route_from
 tag @e[tag=ckr_route_to] remove ckr_route_to
 execute unless entity @s[tag=ckr_route_segment] run kill @s

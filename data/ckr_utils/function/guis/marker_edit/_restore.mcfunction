@@ -4,14 +4,14 @@
 # 解构成功返回 1，失败时保留原路线
 
 execute unless function ckr_utils:guis/marker_edit/_can_save run return fail
-execute unless entity @e[tag=ckr_utils_track_marker,tag=!vp_instance] run tellraw @s "没有已构建的路线"
-execute unless entity @e[tag=ckr_utils_track_marker,tag=!vp_instance] run return fail
+execute unless entity @e[tag=ckr_utils_track_marker,tag=!vp_instance,limit=1] run tellraw @s "没有已构建的路线"
+execute unless entity @e[tag=ckr_utils_track_marker,tag=!vp_instance,limit=1] run return fail
 
 function ckr_utils:guis/marker_edit/clear_points
 tag @e[tag=ckr_route_pend] remove ckr_route_pend
 scoreboard players set temp_invalid int 0
 execute as @e[tag=ckr_utils_track_marker,tag=!vp_instance] at @s run function ckr_utils:guis/marker_edit/restore/edge
-execute unless entity @e[tag=ckr_route_start] run scoreboard players set temp_invalid int 1
+execute unless entity @e[tag=ckr_route_start,limit=1] run scoreboard players set temp_invalid int 1
 execute if score temp_invalid int matches 1 run function ckr_utils:guis/marker_edit/clear_points
 execute if score temp_invalid int matches 1 run tellraw @s "无法解构路线，原路线已保留"
 execute if score temp_invalid int matches 1 run return fail

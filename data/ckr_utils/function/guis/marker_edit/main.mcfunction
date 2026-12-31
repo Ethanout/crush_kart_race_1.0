@@ -5,7 +5,7 @@
 execute unless data storage ckr_utils:io marker_edit_init run function ckr_utils:guis/marker_edit/init
 
 # 先处理本刻新放的点，避免退出时漏掉最后一个点
-execute if entity @e[type=shulker,tag=ckr_route_new] run scoreboard players set @s ckr_route_step 0
+execute if entity @e[type=shulker,tag=ckr_route_new,limit=1] run scoreboard players set @s ckr_route_step 0
 execute as @e[type=shulker,tag=ckr_route_new] at @s run function ckr_utils:guis/marker_edit/place
 execute at @s run function ckr_utils:guis/marker_edit/main/recover
 
