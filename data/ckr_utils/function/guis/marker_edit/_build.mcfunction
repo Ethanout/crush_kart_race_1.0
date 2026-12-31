@@ -23,7 +23,8 @@ tag @e[tag=ckr_route_from] remove ckr_route_from
 tag @e[tag=ckr_route_to] remove ckr_route_to
 scoreboard players reset @e[tag=ckr_route_point] prefix_dist
 scoreboard players reset @e[tag=ckr_route_point] suffix_dist
-function ckr_utils:guis/marker_edit/build/seed
+scoreboard players set @e[tag=ckr_route_start,limit=1] prefix_dist 0
+scoreboard players set @e[tag=ckr_route_start,limit=1] suffix_dist 0
 scoreboard players operation loop int = temp_points int
 function ckr_utils:guis/marker_edit/build/pass
 

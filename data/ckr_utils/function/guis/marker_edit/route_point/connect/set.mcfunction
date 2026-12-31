@@ -3,8 +3,8 @@
 # 连线存两端坐标，绘制时无需再查找潜影贝。实体放在中点，方便按距离筛选
 
 tag @s add ckr_route_link
-execute store result entity @s data.a int 1 run scoreboard players operation @s ckr_route_a = point_id int
-execute store result entity @s data.b int 1 run scoreboard players operation @s ckr_route_b = temp_b int
+scoreboard players operation @s ckr_route_a = point_id int
+scoreboard players operation @s ckr_route_b = temp_b int
 scoreboard players operation @s start_x = start_x int
 scoreboard players operation @s start_y = start_y int
 scoreboard players operation @s start_z = start_z int

@@ -4,7 +4,6 @@
 
 execute as @e[tag=ckr_route_pend,tag=ckr_route_start] run data merge entity @s {Color:4b}
 execute as @e[tag=ckr_route_pend,tag=!ckr_route_start] run data merge entity @s {Color:3b}
-execute as @e[tag=ckr_route_pend,tag=!ckr_route_aim] run data merge entity @s {Glowing:0b}
 tag @e[tag=ckr_route_pend] remove ckr_route_pend
 scoreboard players reset @s ckr_route_tool
 scoreboard players reset @s ckr_route_a

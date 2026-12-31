@@ -3,7 +3,6 @@
 
 execute unless data storage ckr_utils:io temp_track.marker_plates[0] run return 0
 
-scoreboard players set vp_progress int 0
 data modify storage ckr_utils:io list_markers set from storage ckr_utils:io temp_track.marker_plates
 execute store result score markers_cnt int run data get storage ckr_utils:io list_markers
 
@@ -12,6 +11,3 @@ scoreboard players operation #expected ckr_route_id = markers_cnt int
 function ckr_utils:constructors/spawn_markers/_start
 function ckr_utils:constructors/spawn_markers/_iter_all
 tag @e[tag=vp_instance] remove vp_instance
-
-execute if data storage ckr_utils:io list_markers[0] run return fail
-return 1

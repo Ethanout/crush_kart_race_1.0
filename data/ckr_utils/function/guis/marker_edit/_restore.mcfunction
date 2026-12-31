@@ -8,7 +8,6 @@ execute unless entity @e[tag=ckr_utils_track_marker,tag=!vp_instance,limit=1] ru
 execute unless entity @e[tag=ckr_utils_track_marker,tag=!vp_instance,limit=1] run return fail
 
 function ckr_utils:guis/marker_edit/clear_points
-tag @e[tag=ckr_route_pend] remove ckr_route_pend
 scoreboard players set temp_invalid int 0
 execute as @e[tag=ckr_utils_track_marker,tag=!vp_instance] at @s run function ckr_utils:guis/marker_edit/restore/edge
 execute unless entity @e[tag=ckr_route_start,limit=1] run scoreboard players set temp_invalid int 1
