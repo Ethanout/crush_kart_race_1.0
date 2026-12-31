@@ -1,5 +1,5 @@
 #ckr_utils:constructors/spawn_markers/iter/place
-# ckr_utils:constructors/spawn_markers/_iter调用
+# ckr_utils:constructors/spawn_markers/_iter、main/step调用
 # 把场地中心加到两个端点上，再按世界坐标创建标记
 
 execute unless function ckr_utils:track_marker/_proj run return fail

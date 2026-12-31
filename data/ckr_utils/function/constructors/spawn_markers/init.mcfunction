@@ -15,6 +15,6 @@ scoreboard objectives add vp_progress dummy
 scoreboard objectives add markers_cnt dummy
 # 加载失败时按批次编号找到要删除的标记
 scoreboard objectives add ckr_marker_batch dummy
-scoreboard players set #batch ckr_marker_batch 0
+scoreboard players add #next ckr_marker_batch 0
 
 function ckr_utils:constructors/spawn_markers/_class

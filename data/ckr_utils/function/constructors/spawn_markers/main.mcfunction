@@ -3,7 +3,7 @@
 # 每次加载一段。全部完成或中途失败时，vp_progress 都会变成 100，随后删除构造器
 
 function ckr_utils:constructors/spawn_markers/_get
-execute if score vp_progress int matches 0 run function ckr_utils:constructors/spawn_markers/_start
-function ckr_utils:constructors/spawn_markers/_iter
-function ckr_utils:constructors/spawn_markers/_store
+execute store result score #batch ckr_marker_batch run data get entity @s data.batch
+function ckr_utils:constructors/spawn_markers/main/step with entity @s data
+scoreboard players operation @s vp_progress = vp_progress int
 execute if score vp_progress int matches 100 run function ckr_utils:constructors/spawn_markers/_del
