@@ -1,6 +1,6 @@
-#ckr_utils:constructors/spawn_markers/.doc.mcfo
+#ckr_utils:constructors/spawn_markers/doc.mcfo
 
-# 实例只保存进度、总段数和场地中心。待加载的线段按批次保存在 storage 中
+# 实体另存 data.batch，指向 storage ckr_utils:io marker_batches 中本批的路线
 _this:{
 	progress:<vp_progress,int>,
 	markers_cnt:<markers_cnt,int,1>,

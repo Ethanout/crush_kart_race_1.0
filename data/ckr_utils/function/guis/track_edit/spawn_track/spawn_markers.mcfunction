@@ -10,4 +10,3 @@ execute store result score markers_cnt int run data get storage ckr_utils:io lis
 scoreboard players operation #expected ckr_route_id = markers_cnt int
 function ckr_utils:constructors/spawn_markers/_start
 function ckr_utils:constructors/spawn_markers/_iter_all
-tag @e[tag=vp_instance] remove vp_instance

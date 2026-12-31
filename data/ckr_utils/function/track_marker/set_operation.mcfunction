@@ -14,3 +14,4 @@ scoreboard players operation @s half_len /= 2 int
 scoreboard players operation @s pre_dist = prefix_dist int
 scoreboard players operation @s pre_dist += @s half_len
 scoreboard players operation @s total_dist = ckr_utils_track_marker_total int
+scoreboard players operation @s module_id = #ckr_utils:track_marker/ module_id

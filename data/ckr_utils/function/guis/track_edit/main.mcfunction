@@ -1,4 +1,5 @@
 #ckr_utils:guis/track_edit/main
+# iframe:using_gui 每刻调用，执行者为编辑玩家
 
 execute store result score temp_cnt int if items entity @s hotbar.* *[minecraft:custom_data~{iframe_ui:1b}]
 execute if score temp_cnt int matches 9 run return run tag @s add iframe_update

@@ -10,3 +10,5 @@ execute unless function ckr_utils:constructors/spawn_markers/iter/place run retu
 data remove storage ckr_utils:io list_markers[0]
 execute store result score stemp_remaining int run data get storage ckr_utils:io list_markers
 function ckr_utils:constructors/spawn_markers/advance
+# 比赛由 vp_core 加载场地，只有编辑器需要自行强加载
+execute at @e[tag=result,limit=1] run function ckr_utils:guis/marker_edit/_pin

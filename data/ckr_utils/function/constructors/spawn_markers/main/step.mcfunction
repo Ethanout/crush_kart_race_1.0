@@ -1,6 +1,6 @@
 #ckr_utils:constructors/spawn_markers/main/step
 # ckr_utils:constructors/spawn_markers/main调用
-# 只读本批的第一段，生成成功后才从队列移除
+# $(batch) 来自构造器的 data.batch。只读这一批的第一段，生成成功后才移除
 
 $scoreboard players set #batch ckr_marker_batch $(batch)
 $execute unless data storage ckr_utils:io marker_batches.b$(batch)[0] run return run function ckr_utils:constructors/spawn_markers/iter/abort
