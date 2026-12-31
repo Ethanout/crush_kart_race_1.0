@@ -6,8 +6,7 @@
 execute unless data storage ckr_utils:io list_markers[0] run return run scoreboard players set vp_progress int 100
 data modify storage ckr_utils:io input set from storage ckr_utils:io list_markers[0]
 
-function ckr_utils:constructors/spawn_markers/iter/place
-execute unless entity @e[tag=result,tag=ckr_utils_track_marker] run return run function ckr_utils:constructors/spawn_markers/iter/abort
+execute unless function ckr_utils:constructors/spawn_markers/iter/place run return run function ckr_utils:constructors/spawn_markers/iter/abort
 data remove storage ckr_utils:io list_markers[0]
 execute as @e[tag=result,limit=1] run function ckr_utils:constructors/spawn_markers/iter/accept
 

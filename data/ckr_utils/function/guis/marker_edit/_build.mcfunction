@@ -24,7 +24,7 @@ tag @e[tag=ckr_route_to] remove ckr_route_to
 scoreboard players reset @e[tag=ckr_route_point] prefix_dist
 scoreboard players reset @e[tag=ckr_route_point] suffix_dist
 function ckr_utils:guis/marker_edit/build/seed
-scoreboard players operation temp_passes int = temp_points int
+scoreboard players operation loop int = temp_points int
 function ckr_utils:guis/marker_edit/build/pass
 
 # 报告第一个无法往返的点

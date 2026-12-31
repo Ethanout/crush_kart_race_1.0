@@ -2,14 +2,10 @@
 # ckr_utils:load_track/check_parts调用
 # 按构造器的规则检查每一段，发现坏段就停止
 
-data modify storage ckr_utils:io input set from storage ckr_utils:io preview.marker_plates[-1]
-execute unless data storage ckr_utils:io input.start[2] run return fail
-execute unless data storage ckr_utils:io input.end[2] run return fail
-execute unless data storage ckr_utils:io input.prefix_dist run return fail
-execute unless data storage ckr_utils:io input.suffix_dist run return fail
-function ckr_utils:track_marker/_proj
+data modify storage ckr_utils:io input set from storage ckr_utils:io temp_preview.marker_plates[-1]
+execute unless function ckr_utils:track_marker/_proj run return fail
 execute unless function ckr_utils:track_marker/_check run return fail
 
-data remove storage ckr_utils:io preview.marker_plates[-1]
-execute if data storage ckr_utils:io preview.marker_plates[0] run return run function ckr_utils:load_track/check_markers
+data remove storage ckr_utils:io temp_preview.marker_plates[-1]
+execute if data storage ckr_utils:io temp_preview.marker_plates[0] run return run function ckr_utils:load_track/check_markers
 return 1

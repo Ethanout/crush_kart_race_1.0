@@ -87,6 +87,7 @@ data remove storage ckr_utils:io temp_track.strip_plates
 data remove storage ckr_utils:io temp_track.wall_plates
 data remove storage ckr_utils:io temp_track.pool_plates
 data remove storage ckr_utils:io temp_track.deco_plates
+data remove storage ckr_utils:io temp_track.marker_plates
 function iframe:player_space/_get
 data modify storage iframe:io player.track_config set from storage ckr_utils:io temp_track
 data remove storage ckr_utils:io temp_track

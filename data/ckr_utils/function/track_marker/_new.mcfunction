@@ -7,10 +7,5 @@
 # 输出 @e[tag=result,limit=1] 为新标记。数据缺失或检查没通过时返回失败
 
 tag @e[tag=result] remove result
-execute unless data storage ckr_utils:io input.start[2] run return fail
-execute unless data storage ckr_utils:io input.end[2] run return fail
-execute unless data storage ckr_utils:io input.prefix_dist run return fail
-execute unless data storage ckr_utils:io input.suffix_dist run return fail
-
-function ckr_utils:track_marker/_proj
+execute unless function ckr_utils:track_marker/_proj run return fail
 return run execute summon marker run function ckr_utils:track_marker/set
