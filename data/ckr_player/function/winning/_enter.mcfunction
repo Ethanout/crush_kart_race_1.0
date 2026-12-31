@@ -2,6 +2,11 @@
 # 玩家进入胜利状态
 # 传入玩家为执行者
 
+# 设置命数无限
+function vp_core:player_space/_get
+data modify storage vp_core:io result.ckr_life_cnt set value 2147483647
+function vp_core:player_space/_store
+
 scoreboard players set @s ckr_player_winning 20
 tag @s add ckr_player_winning
 
