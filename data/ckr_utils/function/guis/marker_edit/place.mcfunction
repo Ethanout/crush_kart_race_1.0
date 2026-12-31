@@ -5,9 +5,10 @@ execute if entity @e[tag=ckr_utils_track_marker,tag=!vp_instance,limit=1] run te
 execute if entity @e[tag=ckr_utils_track_marker,tag=!vp_instance,limit=1] run return run kill @s
 function ckr_utils:guis/marker_edit/unpend
 
-execute store result score x int run data get entity @s Pos[0] 10000
-execute store result score y int run data get entity @s Pos[1] 10000
-execute store result score z int run data get entity @s Pos[2] 10000
+data modify storage math:io xyz set from entity @s Pos
+execute store result score x int run data get storage math:io xyz[0] 10000
+execute store result score y int run data get storage math:io xyz[1] 10000
+execute store result score z int run data get storage math:io xyz[2] 10000
 function ckr_utils:guis/marker_edit/route_point/_register
 
 # 第一个点就是起点，之后的点接在上一个放的点后面
