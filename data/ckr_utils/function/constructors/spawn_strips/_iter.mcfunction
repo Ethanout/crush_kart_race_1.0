@@ -15,7 +15,7 @@ execute store result score vec_y int run data get storage vp_core:io field_cente
 execute store result score vec_z int run data get storage vp_core:io field_center[2] 10000
 function ckr_utils:strip_area/_shift_vec
 execute as @e[tag=result,limit=1] run function ckr_utils:strip_area/_store
-function ckr_utils:strip_area/_update_display
+execute as 0-0-0-0-0 run function ckr_utils:strip_area/_update_display
 tag @e[tag=result,limit=1] add vp_instance
 execute as @e[tag=result,limit=1] on passengers run tag @s add vp_instance
 

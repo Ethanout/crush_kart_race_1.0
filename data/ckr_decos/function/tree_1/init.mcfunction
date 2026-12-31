@@ -1,9 +1,7 @@
 #ckr_decos:tree_1/init
-# 初始化tree_1模块
+# ckr_decos:_init调用
 
 
-
-function ckr_decos:tree_1/_consts
 
 function ckr_decos:tree_1/_class
 

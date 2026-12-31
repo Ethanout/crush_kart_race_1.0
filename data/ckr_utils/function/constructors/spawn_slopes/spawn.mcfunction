@@ -2,6 +2,7 @@
 # ckr_utils:constructors/spawn_slopes/_iter调用
 
 $function $(module_prefix)_new
+scoreboard players operation @e[tag=result,limit=1] int = vp_progress int
 tag @e[tag=result,limit=1] add vp_instance
 $execute as @e[tag=result,limit=1] run function $(module_prefix)_get
 execute store result score vec_x int run data get storage vp_core:io field_center[0] 10000
