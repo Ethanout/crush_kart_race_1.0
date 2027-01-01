@@ -9,3 +9,6 @@ scoreboard players operation @s module_id = #ckr_utils:constructors/spawn_decos/
 function ckr_decos:track_1/_select
 execute if entity @s[tag=ckr_forest_decos] run function ckr_utils:constructors/spawn_decos/set/forest
 execute unless entity @s[tag=ckr_forest_batch] run data modify entity @s data.list_decos set from storage ckr_utils:io input.list_decos
+
+# 开局时已经选定本局的装饰版本。编辑器没有清场任务，跳过群系和时间设置
+execute if entity @e[tag=vp_constructor,tag=area_clear,tag=!fillbiome,limit=1] run function ckr_utils:constructors/spawn_decos/set/biome
